@@ -1,18 +1,40 @@
-"use client"
+"use client";
 
-function OpenResume() {
-  const handleOpenResume = () => {
-    window.open("/last_resume.pdf", "_blank");
-  };
+import { FiDownload, FiExternalLink } from "react-icons/fi";
+import { PROFILE_LINKS } from "@/constants";
 
-  return (
-    <button
-      onClick={handleOpenResume}
-      className="inline-flex items-center gap-2 px-6 py-2.5 text-sm font-medium text-white bg-blue-500/10 border border-blue-500/30 rounded-lg hover:bg-blue-500/20 hover:border-blue-500/50 transition-all"
-    >
-      Resume
-    </button>
-  )
+interface OpenResumeProps {
+  label?: string;
+  download?: boolean;
+  variant?: "primary" | "secondary";
+  className?: string;
 }
 
-export default OpenResume
+function OpenResume({
+  label = "Resume",
+  download = false,
+  variant = "secondary",
+  className = "",
+}: OpenResumeProps) {
+  const baseStyles =
+    "inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-medium rounded-lg transition-all";
+  const variantStyles =
+    variant === "primary"
+      ? "text-[#050507] bg-white hover:bg-gray-200 border border-white"
+      : "text-blue-300 bg-blue-500/10 border border-blue-500/25 hover:bg-blue-500/20 hover:border-blue-500/45";
+
+  return (
+    <a
+      href={PROFILE_LINKS.resume}
+      target="_blank"
+      rel="noopener noreferrer"
+      {...(download ? { download: "Bhavya_Kashmira_Resume.pdf" } : {})}
+      className={`${baseStyles} ${variantStyles} ${className}`.trim()}
+    >
+      {download ? <FiDownload size={15} /> : <FiExternalLink size={15} />}
+      <span>{label}</span>
+    </a>
+  );
+}
+
+export default OpenResume;
